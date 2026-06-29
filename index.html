@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Vibe Coding 工作流</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --radius:10px;
+  --surface-0:#f6f7fb;
+  --surface-1:#ffffff;
+  --surface-2:#fbfcff;
+  --text-primary:#172033;
+  --text-secondary:#4c596d;
+  --text-muted:#778296;
+  --border:#dfe4ed;
+  --border-strong:#b9c2d0;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --surface-0:#10131a;
+    --surface-1:#171b24;
+    --surface-2:#1d2230;
+    --text-primary:#eef2f7;
+    --text-secondary:#c5ccd8;
+    --text-muted:#8d98aa;
+    --border:#303849;
+    --border-strong:#556176;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--surface-0);
+  color:var(--text-primary);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+.page{
+  width:min(1080px,calc(100% - 32px));
+  margin:0 auto;
+  padding:48px 0;
+}
+.hero{
+  margin-bottom:24px;
+}
+.eyebrow{
+  margin:0 0 10px;
+  color:#378add;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+h1{
+  margin:0;
+  font-size:clamp(30px,5vw,56px);
+  line-height:1.06;
+  letter-spacing:0;
+}
+.lede{
+  max-width:760px;
+  margin:14px 0 0;
+  color:var(--text-secondary);
+  font-size:16px;
+  line-height:1.75;
+}
+.workflow-card{
+  background:var(--surface-1);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 16px 44px rgba(15,23,42,.08);
+}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+@media(max-width:760px){
+  .page{width:min(100% - 20px,1080px);padding:28px 0}
+  .workflow-card{padding:12px;border-radius:14px}
+  #vcc [style*="grid-template-columns:repeat(3"]{grid-template-columns:1fr!important}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <p class="eyebrow">AI Workflow</p>
+    <h1>AI Vibe Coding 工作流</h1>
+    <p class="lede">七个阶段拆解 AI 辅助开发的工具使用、传统岗位对照与效率跃升方式。</p>
+  </header>
+  <section class="workflow-card" aria-labelledby="workflow-title">
+<h2 class="sr-only">AI vibe coding 工作流：七个阶段的工具使用与传统岗位对照</h2>
+<style>
+.vct{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.vct::-webkit-scrollbar{display:none}
+.vtb{flex:0 0 auto;padding:6px 11px;border-radius:var(--radius);border:0.5px solid var(--border);background:var(--surface-1);color:var(--text-secondary);cursor:pointer;font-size:12px;font-weight:500;white-space:nowrap;user-select:none;display:flex;align-items:center;gap:5px;transition:border-color .1s,color .1s}
+.vtb:hover{border-color:var(--border-strong);color:var(--text-primary)}
+.vcc{background:var(--surface-2);border:0.5px solid var(--border);border-left:2px solid var(--sa,var(--border));border-radius:12px;padding:18px;margin-top:10px}
+.vcl{background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:12px}
+.vcll{font-size:11px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.vto{padding:5px 0;border-bottom:0.5px solid var(--border)}
+.vto:last-child{border-bottom:none}
+</style>
+<div style="padding:4px 0">
+  <div class="vct" id="vct"></div>
+  <div class="vcc" id="vcc"></div>
+</div>
+<script>
+var CR={
+  purple:{l:["#EEEDFE","#3C3489","#AFA9EC","#534AB7"],d:["#26215C","#CECBF6","#3C3489","#7F77DD"]},
+  pink:{l:["#FBEAF0","#72243E","#ED93B1","#D4537E"],d:["#4B1528","#F4C0D1","#72243E","#D4537E"]},
+  teal:{l:["#E1F5EE","#085041","#5DCAA5","#1D9E75"],d:["#04342C","#9FE1CB","#0F6E56","#1D9E75"]},
+  blue:{l:["#E6F1FB","#0C447C","#85B7EB","#378ADD"],d:["#042C53","#B5D4F4","#185FA5","#378ADD"]},
+  amber:{l:["#FAEEDA","#633806","#EF9F27","#BA7517"],d:["#412402","#FAC775","#854F0B","#EF9F27"]},
+  green:{l:["#EAF3DE","#27500A","#97C459","#639922"],d:["#173404","#C0DD97","#3B6D11","#639922"]},
+  coral:{l:["#FAECE7","#993C1D","#F0997B","#D85A30"],d:["#4A1B0C","#F5C4B3","#993C1D","#D85A30"]}
+};
+var SD=[
+  {id:1,label:"需求规划",ck:"purple",
+   desc:"用 AI 对话完成产品需求分析、功能优先级排序和用户故事撰写，替代繁琐的文档工作。",
+   tools:[{n:"Claude / GPT-4o",s:"PRD 生成、需求澄清对话"},{n:"Linear AI",s:"Issue 自动分类与拆解"},{n:"Notion AI",s:"文档结构化整理"},{n:"Miro AI",s:"用户旅程地图生成"}],
+   roles:["产品经理 (PM)","业务分析师 (BA)"],
+   insight:"一次对话可输出完整 PRD，需求阶段从 1–2 周压缩到几小时。"},
+  {id:2,label:"UI 设计",ck:"pink",
+   desc:"用 AI 直接生成可交互的 React 组件和完整页面，无需传统设计稿也能快速呈现高质量 UI。",
+   tools:[{n:"v0.dev",s:"Vercel 出品，文字→React 组件"},{n:"Lovable",s:"自然语言→全栈应用"},{n:"Figma AI",s:"设计稿智能辅助生成"},{n:"Claude Design",s:"原型与视觉设计"}],
+   roles:["UI/UX 设计师","前端视觉工程师"],
+   insight:"不懂设计的工程师可直接生成专业级 UI，设计师可快速出多套方案对比。"},
+  {id:3,label:"技术架构",ck:"teal",
+   desc:"与 AI 进行架构评审对话，快速确定技术栈、数据库模型和 API 设计，提前规避架构陷阱。",
+   tools:[{n:"Claude / GPT-4o",s:"系统设计评审与技术选型"},{n:"Eraser.io",s:"AI 生成架构图 / ERD"},{n:"Claude Code",s:"代码库结构分析"},{n:"GitHub Copilot",s:"架构模式推荐"}],
+   roles:["解决方案架构师","技术负责人 (Tech Lead)"],
+   insight:"初级工程师可获得资深架构师级别指导，显著降低后期大规模重构风险。"},
+  {id:4,label:"核心编码",ck:"blue",
+   desc:"Vibe Coding 的核心：描述意图，AI 自动实现整个功能模块，涵盖前端、后端与数据库。",
+   tools:[{n:"Cursor",s:"最主流 AI IDE，Tab 自动补全"},{n:"Windsurf",s:"Codeium 出品，Cascade Agent"},{n:"Claude Code",s:"终端 CLI，跨文件重构"},{n:"GitHub Copilot",s:"VS Code 插件，行级补全"},{n:"Bolt.new",s:"浏览器内全栈原型生成"}],
+   roles:["前端工程师","后端工程师","全栈工程师"],
+   insight:"1 名 Vibe Coder 可完成以前 3–5 人团队的工作量，迭代速度提升 5–10×。"},
+  {id:5,label:"测试调试",ck:"amber",
+   desc:"让 AI 自动生成测试用例、定位 Bug 根因，在对话中完成调试修复，大幅减少人工测试时间。",
+   tools:[{n:"Cursor / Claude",s:"单元 / 集成测试自动生成"},{n:"Playwright AI",s:"E2E 测试录制与生成"},{n:"Sentry AI",s:"错误根因智能分析"},{n:"GitHub Copilot",s:"内联 Debug 建议"}],
+   roles:["QA 工程师","SDET 测试开发工程师"],
+   insight:"测试覆盖率显著提升，同时人工测试时间减少 60–80%。"},
+  {id:6,label:"部署上线",ck:"green",
+   desc:"现代云平台提供极简部署体验，AI 辅助生成 CI/CD 配置，从代码提交到上线只需几分钟。",
+   tools:[{n:"Vercel",s:"前端一键部署，自动 CDN"},{n:"Railway / Render",s:"后端服务自动部署"},{n:"Supabase",s:"数据库 + Auth BaaS"},{n:"GitHub Actions",s:"AI 辅助生成 CI/CD 流水线"}],
+   roles:["DevOps 工程师","基础设施工程师"],
+   insight:"以前需要专职 DevOps 的配置工作，开发者自己 10 分钟内搞定。"},
+  {id:7,label:"监控迭代",ck:"coral",
+   desc:"AI 持续分析用户行为和错误数据，自动生成改进建议，形成更快的产品迭代闭环。",
+   tools:[{n:"PostHog",s:"产品分析 + AI 行为洞察"},{n:"Sentry",s:"实时错误监控追踪"},{n:"Datadog AI",s:"基础设施异常检测"},{n:"Claude / GPT",s:"数据分析与迭代决策"}],
+   roles:["SRE 工程师","产品运营 / Growth"],
+   insight:"告警 → AI 分析 → 代码修复形成自动化闭环，MTTR（平均修复时间）大幅缩短。"}
+];
+
+var act=3;
+function dk(){return window.matchMedia('(prefers-color-scheme: dark)').matches;}
+function gc(ck){var r=CR[ck];return dk()?r.d:r.l;}
+
+function vcRender(){
+  var s=SD[act],c=gc(s.ck);
+  var T=document.getElementById('vct'),C=document.getElementById('vcc');
+  var tabs='';
+  for(var i=0;i<SD.length;i++){
+    var st=SD[i],sc=gc(st.ck),isA=(i===act);
+    tabs+='<button class="vtb" style="'+(isA?'background:'+sc[3]+';border-color:'+sc[3]+';color:#fff':'')+'" onclick="vcSel('+i+')">'
+      +'<span style="width:16px;height:16px;border-radius:50%;flex-shrink:0;background:'+(isA?'rgba(255,255,255,0.22)':sc[0])+';color:'+(isA?'#fff':sc[1])+';font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center">'+st.id+'</span>'
+      +st.label+'</button>';
+  }
+  T.innerHTML=tabs;
+  C.style.setProperty('--sa',c[3]);
+  var tools='';
+  for(var j=0;j<s.tools.length;j++){
+    var t=s.tools[j];
+    tools+='<div class="vto"><div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text-primary)"><span style="width:5px;height:5px;border-radius:50%;background:'+c[3]+';flex-shrink:0"></span>'+t.n+'</div><div style="font-size:11px;color:var(--text-muted);margin-top:1px;padding-left:11px">'+t.s+'</div></div>';
+  }
+  var roles='';
+  for(var k=0;k<s.roles.length;k++){
+    roles+='<div style="padding:7px 10px;border-radius:var(--radius);font-size:12px;font-weight:500;margin-bottom:6px;background:'+c[0]+';color:'+c[1]+';border:0.5px solid '+c[2]+';display:flex;align-items:center;gap:6px"><i class="ti ti-user" aria-hidden="true" style="font-size:14px;flex-shrink:0"></i>'+s.roles[k]+'</div>';
+  }
+  C.innerHTML=''
+    +'<div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:14px">'
+      +'<div style="width:36px;height:36px;border-radius:50%;background:'+c[0]+';color:'+c[1]+';border:0.5px solid '+c[2]+';display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;flex-shrink:0">'+s.id+'</div>'
+      +'<div><p style="font-size:15px;font-weight:500;color:var(--text-primary);margin:0 0 4px">'+s.label+'</p>'
+      +'<p style="font-size:13px;color:var(--text-secondary);margin:0;line-height:1.55">'+s.desc+'</p></div>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px">'
+      +'<div class="vcl"><div class="vcll">AI 工具</div>'+tools+'</div>'
+      +'<div class="vcl"><div class="vcll">替代岗位</div>'+roles+'</div>'
+      +'<div class="vcl"><div class="vcll">效率跃升</div><p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin:0">'+s.insight+'</p></div>'
+    +'</div>'
+    +'<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface-1);border:0.5px solid var(--border);border-radius:var(--radius)">'
+      +'<i class="ti ti-messages" aria-hidden="true" style="font-size:14px;color:'+c[3]+';flex-shrink:0"></i>'
+      +'<span style="font-size:12px;color:var(--text-muted);flex:1">想进一步了解这个阶段？</span>'
+      +'<button onclick="sendPrompt(\'请详细介绍 vibe coding 工作流中'+s.label+'阶段的具体操作步骤、工具使用技巧和最佳实践\')" style="padding:4px 10px;border-radius:var(--radius);border:0.5px solid '+c[2]+';background:'+c[0]+';color:'+c[1]+';font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap">深入了解 ↗</button>'
+    +'</div>';
+}
+function vcSel(i){act=i;vcRender();}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',vcRender);
+vcRender();
+</script>
+  </section>
+</main>
+<script>
+function sendPrompt(text){
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function(){
+      alert("提示词已复制，可以粘贴到 AI 工具继续深入了解。");
+    }).catch(function(){
+      window.prompt("复制这段提示词：", text);
+    });
+    return;
+  }
+  window.prompt("复制这段提示词：", text);
+}
+</script>
+</body>
+</html>
